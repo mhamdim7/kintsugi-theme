@@ -1,0 +1,344 @@
+
+/* ==========================================================================
+   Kintsugi — signature layer for GNOME Shell
+   Appended after GNOME's own stylesheet (already recolored by build.py:
+   its greys mapped onto Kintsugi tones, its accent turned to gold).
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- top bar
+   A lacquered rim: black, with a faint gold seam along its lower edge. */
+#panel {
+  background-color: ${panel_bg};
+  box-shadow: inset 0 -1px 0 0 ${seam_soft};
+}
+#panel:overview, #panel.unlock-screen, #panel.login-screen {
+  background-color: transparent;
+  box-shadow: none;
+}
+#panel .panel-button {
+  color: ${panel_fg};
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 100px transparent;
+}
+#panel .panel-button:focus, #panel .panel-button:hover {
+  box-shadow: inset 0 0 0 100px ${panel_hover};
+}
+#panel .panel-button:active, #panel .panel-button:checked {
+  color: ${gold_hi};
+  box-shadow: inset 0 0 0 100px ${panel_press};
+}
+#panel .panel-button:active:hover, #panel .panel-button:checked:hover {
+  box-shadow: inset 0 0 0 100px ${panel_press};
+}
+#panel .panel-button#panelActivities .workspace-dot {
+  background-color: ${panel_fg};
+}
+/* The clock is drawn on its inner label, not the button. */
+#panel .panel-button.clock-display .clock { color: ${panel_fg}; }
+#panel .panel-button.clock-display:focus .clock,
+#panel .panel-button.clock-display:hover .clock {
+  box-shadow: inset 0 0 0 100px ${panel_hover};
+}
+#panel .panel-button.clock-display:active .clock,
+#panel .panel-button.clock-display:checked .clock,
+#panel .panel-button.clock-display:active .clock:hover,
+#panel .panel-button.clock-display:checked .clock:hover {
+  color: ${gold_hi};
+  box-shadow: inset 0 0 0 100px ${panel_press};
+}
+
+/* ---------------------------------------------------------------- menus */
+.popup-menu { color: ${fg}; }
+.popup-menu-content, .candidate-popup-content {
+  background-color: ${pop_bg};
+  border: 1px solid ${pop_border};
+  border-radius: 22px;
+  padding: 8px;
+  box-shadow: 0 12px 32px 0 ${shadow};
+}
+.popup-menu-content.bms-popup-blurred { background-color: ${qs_glass}; }
+.popup-menu-item { border-radius: 14px; color: ${fg}; }
+.popup-menu-item:hover, .popup-menu-item:selected, .popup-menu-item:focus {
+  color: ${fg};
+  background-color: ${gold_hover};
+}
+.popup-menu-item:active, .popup-menu-item:active:hover {
+  color: ${fg};
+  background-color: ${gold_press};
+}
+.popup-menu-item:checked {
+  color: ${fg};
+  background-color: ${hover};
+}
+.popup-sub-menu {
+  background-color: ${hover};
+  border-radius: 0 0 14px 14px;
+}
+.popup-separator-menu-item .popup-separator-menu-item-separator {
+  background-color: ${seam_soft};
+  height: 1px;
+}
+.popup-menu-ornament { color: ${gold}; }
+
+/* ---------------------------------------------------------------- quick settings
+   Type-qualified so this wins over extensions that restyle the same panel. */
+StBoxLayout.quick-settings {
+  background-color: ${qs_bg};
+  border: 1px solid ${seam_soft};
+  border-image: none;
+  border-radius: 30px;
+  padding: 14px;
+  box-shadow: 0 14px 36px 0 ${shadow};
+}
+StBoxLayout.quick-settings.bms-popup-blurred {
+  background-color: ${qs_glass};
+  border-color: ${seam_soft};
+  box-shadow: none;
+}
+.quick-settings-grid { spacing-rows: 10px; spacing-columns: 10px; }
+
+.quick-toggle {
+  color: ${fg};
+  background-color: ${tile_bg};
+  box-shadow: inset 0 0 0 1px ${hairline};
+}
+.quick-toggle:hover, .quick-toggle:focus { background-color: ${tile_hover}; }
+.quick-toggle:active { background-color: ${press}; }
+
+/* On: gold leaf, with a soft glow on black. */
+.quick-toggle:checked, .quick-toggle:checked:focus {
+  color: ${gold_ink};
+  background-gradient-direction: horizontal;
+  background-gradient-start: ${gold_hi};
+  background-gradient-end: ${gold};
+  box-shadow: 0 0 14px 0 ${seam_glow};
+}
+.quick-toggle:checked:hover {
+  background-gradient-start: ${gold_hi2};
+  background-gradient-end: ${gold_hi};
+}
+.quick-toggle:checked:active {
+  background-gradient-start: ${gold};
+  background-gradient-end: ${gold_deep};
+}
+
+/* Split toggles (Wi-Fi, Bluetooth…): one continuous gold bar. */
+.quick-toggle-has-menu { border-radius: 999px; }
+.quick-toggle-has-menu:checked { box-shadow: 0 0 14px 0 ${seam_glow}; }
+.quick-toggle-has-menu .quick-toggle:checked { box-shadow: none; }
+.quick-toggle-has-menu .quick-toggle-menu-button {
+  color: ${fg};
+  background-color: ${tile_bg};
+  box-shadow: inset 0 0 0 1px ${hairline};
+}
+.quick-toggle-has-menu .quick-toggle-menu-button:hover,
+.quick-toggle-has-menu .quick-toggle-menu-button:focus { background-color: ${tile_hover}; }
+.quick-toggle-has-menu .quick-toggle-menu-button:checked,
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:focus,
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:active {
+  color: ${gold_ink};
+  background-color: ${gold};
+  box-shadow: none;
+}
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:hover { background-color: ${gold_hi}; }
+.quick-toggle-has-menu .quick-toggle-separator { background-color: ${hairline}; }
+.quick-toggle-has-menu:checked .quick-toggle-separator { background-color: rgba(27, 20, 7, 0.28); }
+
+.quick-slider .slider-bin { border-radius: 999px; }
+.quick-slider .slider-bin:focus { box-shadow: inset 0 0 0 2px ${seam}; }
+
+/* Expanded sub-panels (network list, Bluetooth devices…) */
+.quick-toggle-menu {
+  background-color: ${pop_bg};
+  border: 1px solid ${seam_soft};
+  border-radius: 24px;
+  box-shadow: none;
+}
+.quick-toggle-menu .header .icon {
+  color: ${fg};
+  background-color: ${tile_bg};
+}
+.quick-toggle-menu .header .icon.active {
+  color: ${gold_ink};
+  background-color: ${gold};
+}
+
+/* Battery, screenshot, settings, lock, power */
+.quick-settings-system-item .icon-button,
+.quick-settings .icon-button {
+  color: ${fg};
+  background-color: ${tile_bg};
+  box-shadow: inset 0 0 0 1px ${hairline};
+}
+.quick-settings-system-item .icon-button:hover,
+.quick-settings .icon-button:hover { background-color: ${gold_hover}; }
+.quick-settings-system-item .icon-button:active,
+.quick-settings .icon-button:active { background-color: ${gold_press}; }
+.quick-settings-system-item .power-item { color: ${fg}; }
+
+/* ---------------------------------------------------------------- switches & checks */
+.toggle-switch { background: ${tile_bg}; }
+.toggle-switch:hover { background: ${tile_hover}; }
+.toggle-switch:checked { background: ${gold}; color: ${gold_ink}; }
+.toggle-switch:checked:hover { background: ${gold_hi}; }
+.toggle-switch .handle { background: #F7F2E8; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); }
+.check-box:checked StIcon { background-color: ${gold}; color: ${gold_ink}; }
+
+/* ---------------------------------------------------------------- calendar & notifications */
+.datemenu-today-button .date-label,
+.datemenu-today-button .day-label { color: ${fg}; }
+.calendar .calendar-day:hover, .calendar .calendar-day:focus { background-color: ${gold_hover}; }
+.calendar .calendar-today, .calendar .calendar-today:selected {
+  color: ${gold_ink};
+  background-color: ${gold};
+  font-weight: bold;
+}
+.calendar .calendar-today:hover { background-color: ${gold_hi}; }
+.calendar .calendar-day:selected { background-color: ${gold_press}; color: ${fg}; }
+
+.events-button, .world-clocks-button, .weather-button, .message {
+  background-color: ${card_bg};
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px ${hairline};
+}
+.events-button:hover, .world-clocks-button:hover, .weather-button:hover, .message:hover {
+  background-color: ${card_hover};
+}
+.message .message-box .message-content .message-title { color: ${fg}; }
+
+.notification-banner {
+  background-color: ${pop_bg};
+  border: 1px solid ${seam_soft};
+  border-radius: 20px;
+  box-shadow: 0 10px 28px 0 ${shadow};
+}
+.notification-banner:hover { background-color: ${pop_bg}; }
+
+/* ---------------------------------------------------------------- dialogs */
+.modal-dialog {
+  background-color: ${pop_bg};
+  border: 1px solid ${seam_soft};
+  border-radius: 28px;
+  color: ${fg};
+  box-shadow: 0 18px 48px 0 ${shadow};
+}
+.modal-dialog .modal-dialog-button-box { border-radius: 0 0 28px 28px; }
+.modal-dialog .modal-dialog-button-box .modal-dialog-button { color: ${fg}; }
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:hover,
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:focus { background-color: ${gold_hover}; }
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:active { background-color: ${gold_press}; }
+
+/* ---------------------------------------------------------------- OSD & switchers */
+.osd-window {
+  background-color: ${osd_bg};
+  border: 1px solid ${seam_soft};
+  color: ${fg};
+  box-shadow: 0 10px 28px 0 ${shadow};
+}
+.osd-window .level { -barlevel-active-background-color: ${gold}; }
+
+.switcher-list, .workspace-switcher {
+  background-color: ${pop_bg};
+  border: 1px solid ${seam_soft};
+  border-radius: 28px;
+  box-shadow: 0 14px 40px 0 ${shadow};
+}
+.switcher-list .item-box:hover { background-color: ${hover}; }
+.switcher-list .item-box:selected,
+.switcher-list .item-box:selected:hover,
+.switcher-list .item-box:highlighted {
+  background-color: ${gold_hover};
+  box-shadow: inset 0 0 0 2px ${seam};
+}
+.ws-switcher-indicator:active { background-color: ${gold}; }
+
+/* ---------------------------------------------------------------- overview */
+.search-entry {
+  color: ${overview_text};
+  background-color: ${entry_bg};
+  border: 1px solid ${hairline};
+  border-radius: 999px;
+}
+.search-entry:hover { background-color: ${tile_hover}; }
+.search-entry:focus {
+  border-color: ${seam};
+  box-shadow: 0 0 12px 0 ${seam_glow};
+}
+.search-entry .search-entry-icon { color: ${gold}; }
+
+.overview-tile, .grid-search-result { border-radius: 24px; }
+.overview-tile:hover, .grid-search-result:hover,
+.overview-tile:focus, .grid-search-result:focus { background-color: ${tile_hover}; }
+.overview-tile:selected, .grid-search-result:selected,
+.overview-tile:highlighted, .grid-search-result:highlighted,
+.overview-tile:checked, .grid-search-result:checked {
+  background-color: ${gold_hover};
+  box-shadow: inset 0 0 0 1px ${seam};
+}
+.app-grid-running-dot { background-color: ${gold}; }
+/* Inactive dots are dimmed by GNOME through opacity, so all can be gold. */
+.page-indicator .page-indicator-icon { background-color: ${gold}; }
+
+.app-folder-dialog {
+  background-color: ${pop_bg};
+  border: 1px solid ${seam_soft};
+  border-radius: 32px;
+}
+.app-folder-dialog .folder-name-container .folder-name-entry { border-radius: 999px; }
+
+.workspace-thumbnail-indicator {
+  border: 2px solid ${gold};
+  border-radius: 12px;
+  box-shadow: 0 0 10px 0 ${seam_glow};
+}
+.window-caption {
+  color: ${fg};
+  background-color: ${pop_bg};
+  border: 1px solid ${seam_soft};
+  border-radius: 999px;
+}
+.window-close {
+  color: ${gold_ink};
+  background-color: ${gold};
+}
+.window-close:hover { background-color: ${gold_hi}; }
+
+.dash-background {
+  background-color: ${dock_bg};
+  border: 1px solid ${dock_border};
+  border-radius: 26px;
+}
+.dash-label {
+  color: ${fg};
+  background-color: ${pop_bg};
+  border: 1px solid ${seam_soft};
+}
+
+/* ---------------------------------------------------------------- lock screen */
+.unlock-dialog-clock-time { font-weight: 300; }
+.unlock-dialog .user-widget .user-widget-label { color: #FFFFFF; }
+
+/* ---------------------------------------------------------------- scrollbars */
+StScrollBar > .vhandle, StScrollBar > .hhandle { background-color: ${tile_hover}; }
+StScrollBar > .vhandle:hover, StScrollBar > .hhandle:hover { background-color: ${gold}; }
+
+/* ---------------------------------------------------------------- Magnify Dock
+   Type-qualified to outrank the dock's own stylesheet. */
+StWidget.magnify-dock-background,
+.magnify-dock-dark StWidget.magnify-dock-background {
+  background-color: ${dock_bg};
+  border: 1px solid ${dock_border};
+  border-radius: 24px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.40);
+}
+StWidget.magnify-dock-dot,
+.magnify-dock-dark StWidget.magnify-dock-dot { background-color: ${dock_dot}; }
+StWidget.magnify-dock-separator,
+.magnify-dock-dark StWidget.magnify-dock-separator { background-color: ${seam}; }
+StLabel.magnify-dock-tooltip,
+StLabel.magnify-dock-tooltip.magnify-dock-dark {
+  color: ${fg};
+  background-color: ${pop_bg};
+  border: 1px solid ${seam_soft};
+  border-radius: 10px;
+}

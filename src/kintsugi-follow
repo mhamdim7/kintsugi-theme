@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Kintsugi: keep GTK 3 apps and the GNOME Shell theme in step with GNOME's
+# Dark Style switch. GTK 4 apps follow it by themselves.
+# Does nothing while another GTK theme is chosen, so it never fights you.
+
+apply() {
+  local current target
+  current=$(gsettings get org.gnome.desktop.interface gtk-theme)
+  case "$current" in
+    "'Kintsugi'" | "'Kintsugi-Light'") ;;
+    *) return ;;
+  esac
+  if [ "$(gsettings get org.gnome.desktop.interface color-scheme)" = "'prefer-dark'" ]; then
+    target=Kintsugi
+  else
+    target=Kintsugi-Light
+  fi
+  [ "$current" = "'$target'" ] || gsettings set org.gnome.desktop.interface gtk-theme "$target"
+  if gsettings list-keys org.gnome.shell.extensions.user-theme >/dev/null 2>&1 &&
+     [ "$(gsettings get org.gnome.shell.extensions.user-theme name)" != "'$target'" ]; then
+    gsettings set org.gnome.shell.extensions.user-theme name "$target"
+  fi
+}
+
+apply
+gsettings monitor org.gnome.desktop.interface color-scheme | while read -r _; do apply; done

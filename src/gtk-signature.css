@@ -1,0 +1,52 @@
+
+/* ==========================================================================
+   Kintsugi — signature rules for apps (GTK 3 and GTK 4)
+   Colors come from the @define-color blocks build.py writes above this.
+   ========================================================================== */
+
+/* Suggested actions: gold leaf */
+button.suggested-action:not(.flat) {
+  color: @accent_fg_color;
+  background-image: linear-gradient(to bottom, @kintsugi_gold_hi, @accent_bg_color);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.22), 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+button.suggested-action:not(.flat):hover {
+  background-image: linear-gradient(to bottom, shade(@kintsugi_gold_hi, 1.06), @kintsugi_gold_hi);
+}
+button.suggested-action:not(.flat):active,
+button.suggested-action:not(.flat):checked {
+  background-image: linear-gradient(to bottom, @accent_bg_color, @kintsugi_gold_deep);
+}
+button.suggested-action:not(.flat):disabled {
+  background-image: none;
+  box-shadow: none;
+}
+
+/* Switches: a gold inlay when on */
+switch:checked {
+  background-image: linear-gradient(to right, @kintsugi_gold_deep, @accent_bg_color);
+}
+
+/* Progress: molten gold */
+progressbar > trough > progress {
+  background-image: linear-gradient(to right, @kintsugi_gold_deep, @accent_bg_color, @kintsugi_gold_hi);
+}
+scale > trough > highlight {
+  background-image: linear-gradient(to right, @kintsugi_gold_deep, @accent_bg_color);
+}
+
+/* Selected rows in sidebars: a gold seam down the left edge */
+.navigation-sidebar row:selected,
+placessidebar row:selected,
+stacksidebar row:selected {
+  color: @window_fg_color;
+  background-color: @kintsugi_selected_bg;
+  box-shadow: inset 3px 0 @accent_bg_color;
+}
+
+/* Text selection */
+selection,
+entry selection,
+textview text selection {
+  background-color: @kintsugi_text_selection;
+}

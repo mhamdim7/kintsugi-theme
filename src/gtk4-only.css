@@ -1,0 +1,15 @@
+
+/* ---------------------------------------------------------------- GTK 4 only */
+
+/* Toasts: an ink tablet with a gold rim, in both schemes */
+toast {
+  color: @kintsugi_toast_fg;
+  background-color: @kintsugi_toast_bg;
+  box-shadow: 0 0 0 1px @kintsugi_seam, 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+/* Selected tab: a gold seam under it */
+tabbar tab:selected {
+  box-shadow: inset 0 -2px @accent_bg_color;
+}
+/* Keyboard focus rings are already gold: libadwaita draws them from the accent. */
